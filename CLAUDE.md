@@ -1,26 +1,25 @@
-# agff-weideplaner – Regeln für Claude
+# agff-weideplaner
+**Zweck:** Weideplaner der AGFF und weitere Rechner zur Weideplanung, je eine eigenständige HTML-Datei ohne Build. Live
+app.graswachstum.ch/weideplaner/ (Start = v3), eingebettet in graswachstum.ch/werkzeuge/weideplaner. Repo öffentlich. Kein
+Grav-Projekt; Datenschutz, Deploy, Pushes und Commits nach `~/git/CLAUDE.md`. Einzelheiten und Entscheide: `docs/regeln.md`,
+`README.md`.
 
-Weideplaner der AGFF und weitere Rechner zur Weideplanung: eigenständige HTML-Dateien ohne Build-Schritt.
-Live https://app.graswachstum.ch/weideplaner/ (all-inkl, seit 23.11.2026), eingebettet in graswachstum.ch/werkzeuge/weideplaner
-(Grav-Seite mit iframe, Vorlage `werkzeug`; die Seite führt live, nicht in git). Alte Dateiadressen auf graswachstum.ch leiten per
-`.htaccess` hierher um (agff-familie `ebe0b3b`).
-Startadresse `/weideplaner/` ist der Weideplaner v3 (`.htaccess`, `DirectoryIndex`), die Übersicht bleibt `index.html`; die
-Adresse stabil lassen (QR-Code auf graswachstum.ch/werkzeuge).
-Kein Grav-Projekt; die Regeln aus `~/git/CLAUDE.md` zu Datenschutz, Deploy, Pushes und Commits gelten trotzdem.
-Das Repo ist **öffentlich** (`.push-erlaubt`: oeffentlich *): keine Zugangsdaten, Personen- oder Betriebsdaten.
+**Einstiegspunkte**
+- `AGFF_Weideplaner_v3.html` aktuelle Fassung (Startadresse); `v1` Referenz nah am Excel, `v2` Vorgänger
+- `index.html` Übersicht; `Futterkosten_Schaetzer.html`, `Weideinfrastruktur_Rechner.html`
+- `werkzeuge/deploy.sh` (Positivliste der ausgelieferten Dateien), `nginx.conf`, `docker-compose.yml`
 
-- **Arbeitsordner ist dieser hier** (`~/git/agff-weideplaner` auf dem Heimserver, seit 23.11.2026). Die frühere Kopie auf dem
-  Laptop nicht mehr parallel weiterentwickeln, sonst laufen die Stände auseinander.
-- **Sprache:** Benutzertexte, Kommentare und Doku auf Deutsch (Schweizer Schreibweise, «ss»).
-- **Fachliches:** Formellogik des Excel-Originals nicht verändern (v1 bleibt die Referenz); keine Zahlen oder Regeln erfinden,
-  Unbelegtes als Annahme kennzeichnen. Generation und Änderungsdatum stehen in der Fusszeile jeder Seite.
-- **Lokal:** `docker compose up -d` → http://localhost:8089/ (nginx, Repo schreibgeschützt eingehängt, ohne Neustart aktuell).
-  Port nach `grav-gemeinsam/PROJEKTE.md`; Image per Digest festgenagelt; nie über Traefik freigeben.
-- **Kein Daten-Backend:** alles läuft im Browser.
-- **Deploy:** `werkzeuge/deploy.sh --trocken` (nur lesen) darf Claude jederzeit ausführen. Es gibt keine Dev-Umgebung:
-  `werkzeuge/deploy.sh` ohne Option geht direkt auf live und nur nach ausdrücklichem Ja von Martin für genau diesen Deploy.
-  Das Skript sichert den Server-Ordner vorher selbst (`apps/weideplaner-sicherungen`). Der SSH-Zugang läuft über den
-  vorhandenen KAS-Schlüssel von `dev` (`~/.ssh/config`); keine neuen Schlüssel ohne Martins Ja.
-- **Pushes:** bei einem Deploy nach dem Dauer-Auftrag (`heimserver-werkzeuge/gitpush.py`, Prüfung auf sensible Daten); sonst nur
-  auf Auftrag.
-- **Commits:** Autor Martin Zbinden; Attribution laut Sitzung.
+**Befehle**
+- `docker compose up -d` → http://localhost:8089/ (Repo eingehängt, ohne Neustart aktuell)
+- `werkzeuge/deploy.sh --trocken` jederzeit; `werkzeuge/deploy.sh` = LIVE, nur nach Martins Ja (sichert vorher)
+- Tests: keine
+
+**Abhängigkeiten:** kein Backend; Open-Meteo (Höhe, Niederschlag, Ortssuche) aus dem Browser; `agff-apps.js` erzeugt aus
+`heimserver-werkzeuge/apps/leiste`.
+
+**Fallstricke**
+- Es gibt keine Dev-Umgebung: jeder Deploy ist live
+- Formellogik des Excel-Originals nicht ändern; keine Zahlen erfinden; Generation und Datum in der Fusszeile nachführen
+- Adresse `/weideplaner/` stabil lassen (QR-Code); neue Dateitypen in die Positivliste von `deploy.sh`
+- localStorage `weideplanerV3_*`, `weideplanerV2_inputs` nie umbenennen
+- Öffentliches Repo: keine Zugangs-, Personen- oder Betriebsdaten; `agff-apps.js` nie von Hand ändern
