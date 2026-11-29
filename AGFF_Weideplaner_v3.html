@@ -1376,6 +1376,8 @@
 
   <!-- RPM Umrechner -->
   <footer>Nachbau des AGFF Weideplaners · info@agff.ch · Generation v3 · Stand: <span id="standDatum">13.08.2026</span></footer>
+  <!-- Leiste «Weitere AGFF-Werkzeuge» (agff-apps.js, erzeugt aus heimserver-werkzeuge/apps/leiste) -->
+  <agff-apps app="weideplaner" style="margin:18px 0 64px"><a href="https://graswachstum.ch/de/werkzeuge">Alle Werkzeuge der AGFF</a></agff-apps>
 </div>
 <!-- Futterdichten-Umrechner als Modal (Rechner-Knopf unten links) -->
 <dialog id="rpmDialog" class="tool-dialog rpm-dialog" aria-labelledby="rpmDialogTitle" onclick="if(event.target===this) this.close()">
@@ -3391,5 +3393,6 @@ updateMobileUi();
   if(calcScrollBox) calcScrollBox.scrollLeft = 0;
 }
 </script>
+<script src="agff-apps.js" defer></script>
 </body>
 </html>
