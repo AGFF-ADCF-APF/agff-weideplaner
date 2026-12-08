@@ -19,7 +19,7 @@ Grav-Projekt; Datenschutz, Deploy, Pushes und Commits nach `~/git/CLAUDE.md`. Ei
 
 **Fallstricke**
 - Es gibt keine Dev-Umgebung: jeder Deploy ist live
-- Formellogik des Excel-Originals nicht ändern; keine Zahlen erfinden; Generation und Datum in der Fusszeile nachführen
+- Formellogik des Excel-Originals nicht ändern; keine Zahlen erfinden; Version (`v x.y.z<!--commit-->`, eine Stelle im Fuss je Datei) bei Änderungen erhöhen; den Commit setzt nur `deploy.sh` in die hochgeladene Kopie ein, nie ins Repo
 - Adresse `/weideplaner/` stabil lassen (QR-Code); neue Dateitypen in die Positivliste von `deploy.sh`
 - localStorage `weideplanerV3_*`, `weideplanerV2_inputs` nie umbenennen
 - Öffentliches Repo: keine Zugangs-, Personen- oder Betriebsdaten; `agff-apps.js` nie von Hand ändern

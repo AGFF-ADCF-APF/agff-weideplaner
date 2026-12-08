@@ -6,8 +6,13 @@
 # (gleiches Muster wie herbar). Veroeffentlicht werden nur die Web-Dateien: HTML und
 # Symbole. README, Docker- und nginx-Konfiguration der lokalen Testumgebung bleiben hier.
 #
-# Ablauf: Sicherung des Server-Ordners -> alte Sicherungen aufraeumen (neueste behalten,
-# von den aelteren je Kalenderwoche eine) -> rsync -> Abgleich (Pruefsummen, ohne Aenderung).
+# Ablauf: Kopie der Web-Dateien mit eingesetztem Commit -> Sicherung des Server-Ordners ->
+# alte Sicherungen aufraeumen (neueste behalten, von den aelteren je Kalenderwoche eine) ->
+# rsync der Kopie -> Abgleich (Pruefsummen, ohne Aenderung).
+#
+# Stand der Software: jede Seite traegt im Fuss «v x.y.z<!--commit-->». Der Deploy ersetzt
+# <!--commit--> in der hochgeladenen Kopie durch « #abc1234» (mit «+», wenn Web-Dateien nicht
+# committete Aenderungen haben); im Repo steht nie ein Commit.
 #
 # SSH-Ziel (Benutzer@Server des Hosting-Kontos) steht nicht im Repo (oeffentlich), sondern in
 # werkzeuge/deploy-ziel.lokal (eine Zeile ssh-<konto>@<server>, in .gitignore) oder in der
@@ -36,9 +41,24 @@ NUR=(--include='/.htaccess' --include='/agff-apps.js' --include='*.html' --inclu
 # Rechteunterschied (lokal 664, auf dem Server 644).
 RECHTE=(--chmod=D755,F644)
 
+# Kopie der Web-Dateien (Zeiten bleiben: der Fuss zeigt das Aenderungsdatum der Datei) und
+# Commit einsetzen. Hochgeladen wird der Arbeitsordner, darum «+» bei Aenderungen daran.
+BAU=$(mktemp -d)
+trap 'rm -rf "$BAU"' EXIT
+rsync -a "${NUR[@]}" ./ "$BAU/"
+COMMIT=$(git rev-parse --short=7 HEAD)
+if [ -n "$(git status --porcelain -- ':(glob).htaccess' ':(glob)agff-apps.js' ':(glob)*.html' ':(glob)*.png' ':(glob)*.ico' ':(glob)*.svg')" ]; then
+  COMMIT="$COMMIT+"
+fi
+for f in "$BAU"/*.html; do
+  sed -i "s|<!--commit-->| #$COMMIT|" "$f"
+  touch -r "./$(basename "$f")" "$f"
+done
+echo "Stand: #$COMMIT"
+
 if [ "${1:-}" = "--trocken" ]; then
   echo "Was sich aendern wuerde (nichts wird geschrieben):"
-  rsync -an -c --itemize-changes --delete "${RECHTE[@]}" "${NUR[@]}" ./ "$ZIEL:$ORDNER/"
+  rsync -an -c --itemize-changes --delete "${RECHTE[@]}" "${NUR[@]}" "$BAU/" "$ZIEL:$ORDNER/"
   exit 0
 fi
 
@@ -55,7 +75,7 @@ ssh "$ZIEL" "ls -1 $SICHERUNGEN/weideplaner-20[0-9][0-9][0-9][0-9][0-9][0-9]-*.t
   | awk 'NR == 1 { next } { if (gesehen[$2]++) print $1 }' \
   | while read -r f; do echo "loeschen $(basename "$f")"; ssh "$ZIEL" "rm -- '$f'"; done
 
-rsync -a --delete "${RECHTE[@]}" "${NUR[@]}" ./ "$ZIEL:$ORDNER/"
+rsync -a --delete "${RECHTE[@]}" "${NUR[@]}" "$BAU/" "$ZIEL:$ORDNER/"
 echo "Abgleich (leer = gleich):"
-rsync -an -c --itemize-changes --delete "${RECHTE[@]}" "${NUR[@]}" ./ "$ZIEL:$ORDNER/" | grep -v '^\.d' || true
+rsync -an -c --itemize-changes --delete "${RECHTE[@]}" "${NUR[@]}" "$BAU/" "$ZIEL:$ORDNER/" | grep -v '^\.d' || true
 echo "Fertig: https://app.graswachstum.ch/weideplaner/"

@@ -14,8 +14,12 @@ nötig) – einfach im Browser öffnen.
 | `Futterkosten_Schaetzer.html` | Schätzt Rp./kg TS für Stall- und Weidefutter als Ausgangswerte für v2. |
 
 Dateinamen sind bewusst ohne Versionsnummer, ausser bei den zwei parallel
-aktiven AGFF-Weideplaner-Versionen (v1/v2). Generation und letztes
-Änderungsdatum stehen stattdessen in der Fusszeile jeder Seite.
+aktiven AGFF-Weideplaner-Versionen (v1/v2). Version und letztes
+Änderungsdatum stehen stattdessen in der Fusszeile jeder Seite, z. B. «Stand: 08.12.2026 ·
+v 3.0.0 #abc1234». Die erste Zahl der Version ist die Generation (v1 1.0.0, v2 2.0.0,
+v3 3.0.0, Infrastruktur-Rechner 3.0.0, Futterkosten-Schätzer 1.0.0; die Übersicht trägt
+die Version der aktuellen Generation). Den Commit setzt `werkzeuge/deploy.sh` beim Hochladen
+ein (mit «+» bei nicht committeten Änderungen); lokal steht nur «v x.y.z».
 
 ## Warum zwei AGFF-Versionen parallel?
 

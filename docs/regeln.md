@@ -13,7 +13,10 @@ Das Repo ist **öffentlich** (`.push-erlaubt`: oeffentlich *): keine Zugangsdate
   Laptop nicht mehr parallel weiterentwickeln, sonst laufen die Stände auseinander.
 - **Sprache:** Benutzertexte, Kommentare und Doku auf Deutsch (Schweizer Schreibweise, «ss»).
 - **Fachliches:** Formellogik des Excel-Originals nicht verändern (v1 bleibt die Referenz); keine Zahlen oder Regeln erfinden,
-  Unbelegtes als Annahme kennzeichnen. Generation und Änderungsdatum stehen in der Fusszeile jeder Seite.
+  Unbelegtes als Annahme kennzeichnen. Version und Änderungsdatum stehen in der Fusszeile jeder Seite.
+- **Stand der Software** (Auftrag Martin 08.12.2026): Fuss «Stand: <Datum> · v x.y.z #abc1234». Die Version steht je Datei an
+  genau einer Stelle (`v x.y.z<!--commit-->`); erste Zahl = Generation. `werkzeuge/deploy.sh` lädt eine Kopie hoch und ersetzt dort
+  `<!--commit-->` durch den kurzen Commit, mit «+» bei nicht committeten Änderungen an Web-Dateien; lokal steht nur «v x.y.z».
 - **Lokal:** `docker compose up -d` → http://localhost:8089/ (nginx, Repo schreibgeschützt eingehängt, ohne Neustart aktuell).
   Port nach `grav-gemeinsam/PROJEKTE.md`; Image per Digest festgenagelt; nie über Traefik freigeben.
 - **Kein Daten-Backend:** alles läuft im Browser.
