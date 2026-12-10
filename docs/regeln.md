@@ -27,3 +27,13 @@ Das Repo ist **öffentlich** (`.push-erlaubt`: oeffentlich *): keine Zugangsdate
 - **Pushes:** bei einem Deploy nach dem Dauer-Auftrag (`heimserver-werkzeuge/gitpush.py`, Prüfung auf sensible Daten); sonst nur
   auf Auftrag.
 - **Commits:** Autor Martin Zbinden; Attribution laut Sitzung.
+- **Mitwirken von aussen** (Versuch seit 10.12.2026, Entscheid Martin; Konzept `heimserver-werkzeuge/apps/KONZEPT-MITWIRKEN-GEMINI.md`):
+  Dritte arbeiten in einem Fork, auch mit Jules oder Gemini CLI, und reichen Pull Requests ein (`CONTRIBUTING.md`, Regeln für
+  KI-Werkzeuge in `AGENTS.md`, `GEMINI.md` verweist darauf). `main` ist per Ruleset geschützt (nur per Pull Request, kein Force-Push,
+  kein Löschen); Repo-Admins dürfen weiter direkt committen und pushen. `.github/CODEOWNERS` fragt bei jedem Pull Request Martin um eine
+  Prüfung an (Mail und «Review requested»).
+- **Pull Request von aussen prüfen** (nur auf Martins Auftrag): `heimserver-werkzeuge/apps/pr_pruefen.py ~/git/agff-weideplaner <nr>`
+  holt ihn als `refs/pr/<nr>` (kein Checkout, nichts wird ausgeführt) und prüft wie `gitpush.py` sowie die Regeln aus `AGENTS.md`
+  (geschützte und erlaubte Dateien, Version erhöht, keine neuen fremden Adressen, localStorage-Schlüssel, heikle Muster). Vorschau:
+  `git worktree add /tmp/pr-<nr> refs/pr/<nr>` und die Datei im Browser öffnen (Code nur lesen und im Browser ansehen, nie auf dem
+  Heimserver ausführen). Martin entscheidet über Merge; danach Deploy wie oben nur nach seinem Ja. Ref und Worktree danach entfernen.

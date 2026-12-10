@@ -2,7 +2,8 @@
 **Zweck:** Weideplaner der AGFF und weitere Rechner zur Weideplanung, je eine eigenständige HTML-Datei ohne Build. Live
 app.graswachstum.ch/weideplaner/ (Start = v3), eingebettet in graswachstum.ch/werkzeuge/weideplaner. Repo öffentlich. Kein
 Grav-Projekt; Datenschutz, Deploy, Pushes und Commits nach `~/git/CLAUDE.md`. Einzelheiten und Entscheide: `docs/regeln.md`,
-`README.md`.
+`README.md`. Regeln für alle KI-Werkzeuge und Mitwirkende: `AGENTS.md`, `CONTRIBUTING.md` (seit 10.12.2026 Versuch «Mitwirken mit
+Gemini», Konzept `heimserver-werkzeuge/apps/KONZEPT-MITWIRKEN-GEMINI.md`; Pull Requests von aussen prüfen nach `docs/regeln.md`).
 
 **Einstiegspunkte**
 - `AGFF_Weideplaner_v3.html` aktuelle Fassung (Startadresse); `v1` Referenz nah am Excel, `v2` Vorgänger

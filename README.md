@@ -95,6 +95,11 @@ git push --tags
 - `v2.0.0` – AGFF v2 mit Dürre-Stresstest-Modul hinzugefügt
 
 
+## Mitwirken
+
+Beiträge sind willkommen, auch mit KI-Werkzeugen wie Jules oder Gemini CLI: Ablauf in `CONTRIBUTING.md`, Regeln für KI-Werkzeuge in
+`AGENTS.md`. Änderungen kommen per Pull Request; die AGFF prüft sie und gibt sie für die Website frei.
+
 ## Lizenz
 
 Code: © 2026 AGFF – Arbeitsgemeinschaft zur Förderung des Futterbaues, lizenziert unter der EUPL-1.2 (Datei `LICENSE`; amtliche
