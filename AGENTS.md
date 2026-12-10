@@ -54,5 +54,23 @@ Beispielwerte sind erfunden und als Beispiel erkennbar.
 ## Pull Request
 
 - Klein und zu **einem** Thema, mit Verweis auf das Issue («Schliesst #12»).
-- Beschreibung auf Deutsch: was, warum, wie geprüft, welches KI-Werkzeug geholfen hat.
+- Beschreibung auf Deutsch nach der Vorlage `.github/pull_request_template.md`: was, warum, wie geprüft, welches KI-Werkzeug geholfen hat.
 - Nie direkt auf `main`; die AGFF prüft und übernimmt. Auf die Live-Website kommt eine Änderung erst nach Freigabe durch die AGFF.
+
+## Abschluss einer Aufgabe (Commit, Push, Pull Request)
+
+Erst wenn die Person ausdrücklich bestätigt hat, dass sie die Änderung im Browser geprüft hat und sie einreichen will
+(z. B. «passt, einreichen»). Vorher nichts committen oder pushen.
+
+Gearbeitet wird in einem Fork: `origin` ist der eigene Fork, `upstream` ist `AGFF-ADCF-APF/agff-weideplaner`.
+
+1. Zweig `issue-<nr>-<stichwort>`, falls noch nicht vorhanden: `git switch -c issue-<nr>-<stichwort>`.
+2. Nur die geänderten Dateien der Aufgabe hinzufügen (nie `git add -A` oder `git add .`), dann
+   `git commit -m "<Titel des Issues> (#<nr>)"`.
+3. Push **nur in den eigenen Fork**: `git push -u origin issue-<nr>-<stichwort>`. Nie nach `upstream`, nie auf `main`, nie `--force`.
+4. Pull Request an das Original:
+   `gh pr create -R AGFF-ADCF-APF/agff-weideplaner --base main --head <github-konto>:issue-<nr>-<stichwort> --title "<Titel>" --body-file <datei>`
+   mit einer Beschreibung nach `.github/pull_request_template.md` (ausgefüllt, auf Deutsch).
+5. Die Adresse des Pull Requests ausgeben. Nichts zusammenführen; das macht die AGFF.
+
+Bricht ein Schritt ab (z. B. kein `gh` angemeldet, Push abgelehnt), anhalten und der Person den Fehler zeigen, nicht ausweichen.

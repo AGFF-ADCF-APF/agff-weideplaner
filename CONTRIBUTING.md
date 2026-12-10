@@ -13,8 +13,14 @@ https://app.graswachstum.ch/weideplaner/ kommt.
      Jules arbeitet sie ab und öffnet einen Pull Request in Ihrem Fork. Kein eigener Rechner nötig.
    - **Gemini CLI** oder eine Entwicklungsumgebung auf dem eigenen Rechner: Fork klonen, Datei ändern, im Browser öffnen und prüfen.
    - oder von Hand im Editor; jede Datei läuft ohne Installation im Browser.
-4. **Pull Request** an `AGFF-ADCF-APF/agff-weideplaner`, Zweig `main`, mit Verweis auf das Issue («Schliesst #12»). In die Beschreibung:
-   was, warum, wie geprüft, welches Werkzeug geholfen hat.
+4. **Pull Request** an `AGFF-ADCF-APF/agff-weideplaner`, Zweig `main`, mit Verweis auf das Issue («Schliesst #12»). Die Vorlage
+   fragt nach: was, warum, wie geprüft, welches Werkzeug geholfen hat. Ein KI-Agent wie Gemini CLI kann Commit, Push und Pull Request
+   selbst erledigen (Abschnitt «Abschluss einer Aufgabe» in `AGENTS.md`), aber erst, wenn Sie ihm sagen, dass Sie die Änderung im
+   Browser geprüft haben.
+
+**Tipp für Leute mit Schreibrecht im Original** (z. B. Admins der AGFF): Im eigenen Fork einmal
+`git remote set-url --push upstream DISABLE` ausführen. Dann kann weder man selbst noch ein Agent versehentlich ins Original pushen;
+holen (`git pull upstream main`) geht weiter.
 
 Die Regeln für KI-Werkzeuge stehen in `AGENTS.md`; Jules und Gemini CLI lesen sie selbst. Für Menschen gilt dasselbe, vor allem:
 Formellogik des Excel-Originals nicht ändern, keine Zahlen erfinden, Version und Datum im Fuss erhöhen, keine neuen fremden Skripte.
