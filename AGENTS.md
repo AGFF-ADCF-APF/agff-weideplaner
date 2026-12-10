@@ -34,6 +34,17 @@ Für Menschen steht der Ablauf in `CONTRIBUTING.md`.
 - Neue Dateien nur im Wurzelordner und nur als `.html`, `.png`, `.svg` oder `.ico`; anderes nur nach Absprache.
 - Kein `eval`, kein `innerHTML` mit Eingaben der Benutzer ohne Maskierung, keine Tracker, keine Cookies.
 
+## Arbeitsweise (möglichst wenige Rückfragen)
+
+Jeder Befehl auf der Kommandozeile braucht die Erlaubnis der Person. Darum:
+
+- Dateien mit den Werkzeugen zum Lesen, Suchen und Bearbeiten öffnen und ändern, nicht mit `cat`, `sed`, `grep` oder Skripten.
+- **Keine eigenen Hilfsskripte** (Python, Node, Shell), keine eigenen Bildschirmfotos, keine Bildbearbeitung, keine Pakete installieren.
+- Für die Vorschau höchstens einen lokalen Server im Repo-Ordner starten (z. B. `python3 -m http.server 8000`), einmal je Sitzung, und die
+  Adresse nennen. Ansehen und prüfen im Browser tut die Person selbst (siehe «Prüfen vor dem Pull Request»).
+- Sonst die Kommandozeile nur für `git` und `gh` beim Abschluss einer Aufgabe (siehe unten).
+- Ist etwas nur mit einem anderen Befehl zu klären, zuerst kurz fragen und sagen, wozu.
+
 ## Sprache
 
 Benutzertexte, Kommentare und Doku auf **Deutsch in Schweizer Schreibweise**: «ss» statt «ß», Anführungszeichen «so». Fachbegriffe
@@ -45,6 +56,8 @@ Das Repo ist öffentlich. Keine Personen-, Betriebs- oder Zugangsdaten in Code, 
 Beispielwerte sind erfunden und als Beispiel erkennbar.
 
 ## Prüfen vor dem Pull Request
+
+Diese Prüfung macht die Person im Browser. Das KI-Werkzeug sagt ihr, was sie anschauen soll, und prüft selbst nur den Code.
 
 - Datei im Browser öffnen; die Konsole zeigt keine Fehler.
 - Auf schmaler Breite (360 px, Handy) und breit ansehen; nichts überlappt, alles bleibt bedienbar.
