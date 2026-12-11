@@ -75,7 +75,9 @@ ssh "$ZIEL" "ls -1 $SICHERUNGEN/weideplaner-20[0-9][0-9][0-9][0-9][0-9][0-9]-*.t
   | awk 'NR == 1 { next } { if (gesehen[$2]++) print $1 }' \
   | while read -r f; do echo "loeschen $(basename "$f")"; ssh "$ZIEL" "rm -- '$f'"; done
 
-rsync -a --delete "${RECHTE[@]}" "${NUR[@]}" "$BAU/" "$ZIEL:$ORDNER/"
+# -c: Pruefsummen statt Groesse+Zeit. Der eingesetzte Commit aendert weder Groesse noch
+# Dateizeit (die bleibt fuer das Stand-Datum), sonst wuerde rsync die Seite ueberspringen.
+rsync -a -c --delete "${RECHTE[@]}" "${NUR[@]}" "$BAU/" "$ZIEL:$ORDNER/"
 echo "Abgleich (leer = gleich):"
 rsync -an -c --itemize-changes --delete "${RECHTE[@]}" "${NUR[@]}" "$BAU/" "$ZIEL:$ORDNER/" | grep -v '^\.d' || true
 echo "Fertig: https://app.graswachstum.ch/weideplaner/"
