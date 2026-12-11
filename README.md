@@ -97,7 +97,7 @@ git push --tags
 
 ## Mitwirken
 
-Beiträge sind willkommen, auch mit KI-Werkzeugen wie Jules oder Gemini CLI: Ablauf in `CONTRIBUTING.md`, Regeln für KI-Werkzeuge in
+Beiträge sind willkommen, auch mit KI-Werkzeugen wie Jules, Gemini CLI oder Antigravity: Ablauf in `CONTRIBUTING.md`, Regeln für KI-Werkzeuge in
 `AGENTS.md`. Änderungen kommen per Pull Request; die AGFF prüft sie und gibt sie für die Website frei.
 
 ## Lizenz

@@ -28,7 +28,7 @@ Das Repo ist **öffentlich** (`.push-erlaubt`: oeffentlich *): keine Zugangsdate
   auf Auftrag.
 - **Commits:** Autor Martin Zbinden; Attribution laut Sitzung.
 - **Mitwirken von aussen** (Versuch seit 10.12.2026, Entscheid Martin; Konzept `heimserver-werkzeuge/apps/KONZEPT-MITWIRKEN-GEMINI.md`):
-  Dritte arbeiten in einem Fork, auch mit Jules oder Gemini CLI, und reichen Pull Requests ein (`CONTRIBUTING.md`, Regeln für
+  Dritte arbeiten in einem Fork, auch mit Jules, Gemini CLI oder Antigravity, und reichen Pull Requests ein (`CONTRIBUTING.md`, Regeln für
   KI-Werkzeuge in `AGENTS.md`, `GEMINI.md` verweist darauf). `main` ist per Ruleset geschützt (nur per Pull Request, kein Force-Push,
   kein Löschen); Repo-Admins dürfen weiter direkt committen und pushen. `.github/CODEOWNERS` fragt bei jedem Pull Request Martin um eine
   Prüfung an (Mail und «Review requested»).

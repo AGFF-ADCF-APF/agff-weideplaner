@@ -1,4 +1,4 @@
-# Regeln für KI-Werkzeuge (Jules, Gemini CLI, Claude Code und andere)
+# Regeln für KI-Werkzeuge (Jules, Gemini CLI, Antigravity, Claude Code und andere)
 
 Dieses Repo enthält den **AGFF-Weideplaner** und weitere Rechner zur Weideplanung der AGFF (Arbeitsgemeinschaft zur Förderung des
 Futterbaues). Live: https://app.graswachstum.ch/weideplaner/. Wer hier mit einem KI-Werkzeug arbeitet, hält sich an diese Regeln.

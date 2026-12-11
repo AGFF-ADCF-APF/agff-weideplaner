@@ -13,6 +13,6 @@ Schliesst #
 - [ ] Version und Datum im Fuss erhöht
 
 **Werkzeug**
-<!-- z. B. Gemini CLI in Zed, Jules, von Hand -->
+<!-- z. B. Gemini CLI in Zed, Antigravity, Jules, von Hand -->
 
 <!-- Regeln: AGENTS.md · Ablauf: CONTRIBUTING.md · Keine Personen- oder Betriebsdaten. -->
