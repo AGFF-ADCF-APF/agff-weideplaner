@@ -67,6 +67,19 @@ gemountet — Änderungen sind ohne Neustart sofort sichtbar.
 docker compose up -d     # danach: http://localhost:8089/
 ```
 
+## Tests
+
+Referenztests mit Playwright in `tests/`: Sie rechnen die Formeln des Excel-Originals (Spalten B–Q, wie in v1) für jede Phase
+nach und vergleichen alle angezeigten Ergebnisse mit gespeicherten Referenzwerten (`tests/referenz/*.json`): Weideplaner v1, v2, v3
+(Umtriebsweide mit Standard- und geänderten Eingaben, Kurzrasenweide, Dürre-Szenario), Futterkosten-Schätzer und
+Infrastruktur-Rechner. Das Datum ist fest (15.06.2026), Zugriffe ins Netz sind gesperrt.
+
+- Auf GitHub laufen sie bei jedem Pull Request und Push auf `main` (`.github/workflows/tests.yml`, Prüfung «Referenztests»); im
+  Ruleset von `main` ist sie Pflicht.
+- Auf dem Heimserver: `werkzeuge/test.sh` (gleiches Docker-Image). Mit Node: `npm ci && npx playwright install chromium && npx playwright test`.
+- Ändert sich eine Rechnung absichtlich: `werkzeuge/test.sh --referenz-neu`, den Unterschied in `tests/referenz/` prüfen und mitcommitten.
+- Die Referenzwerte halten den Stand vom 11.12.2026 fest. Werte direkt aus dem Excel-Original als eigene Fälle stehen noch aus.
+
 ## Arbeiten mit diesem Repo
 
 ```bash

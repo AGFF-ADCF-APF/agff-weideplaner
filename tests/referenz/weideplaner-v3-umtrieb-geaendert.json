@@ -1,0 +1,86 @@
+{
+  ".F_res": [
+    "11.20",
+    "12.00",
+    "12.80",
+    "13.60"
+  ],
+  ".G_res": [
+    "2.68",
+    "7.08",
+    "2.73",
+    "1.84"
+  ],
+  ".Hu_res": [
+    "8.59",
+    "3.81",
+    "11.34",
+    "19.04"
+  ],
+  ".K_res": [
+    "1363.00",
+    "1348.00",
+    "1488.00",
+    "1493.00"
+  ],
+  ".L_res": [
+    "1290.00",
+    "1275.00",
+    "1295.00",
+    "1300.00"
+  ],
+  ".M_res": [
+    "0.200",
+    "0.254",
+    "0.306",
+    "0.366"
+  ],
+  ".N_res": [
+    "0.87",
+    "0.94",
+    "0.99",
+    "1.05"
+  ],
+  ".P_res": [
+    "0.40",
+    "0.51",
+    "0.61",
+    "0.73"
+  ],
+  ".Q_res": [
+    "22",
+    "8",
+    "19",
+    "26"
+  ],
+  ".Ik_res": [
+    "",
+    "",
+    "",
+    ""
+  ],
+  ".Jk_res": [
+    "",
+    "",
+    "",
+    ""
+  ],
+  "#avgM": [
+    "0.282"
+  ],
+  "#avgI": [
+    "–"
+  ],
+  "#avgJ": [
+    "–"
+  ],
+  "#koppelRefBody": [
+    "12 Stunden 0.13 0.14 53 24 Stunden 0.25 0.28 27 2 Tage 0.51 0.56 14 3 Tage 0.76 0.84 10"
+  ],
+  "#costSummaryGrid": [
+    "Jahresbedarf Futter gesamt 1736.2 dt TS/Jahr Jahresmix Weide / Stall 57% / 43% Jahreskosten bei 100% Stallfütterung 72’919 CHF Jahreskosten gemischt (Weide + Stall) 50’998 CHF Eingesparte Futterkosten pro Jahr 21’921 CHF"
+  ],
+  "#compareBody": [
+    "Ø Flächenbedarf Herde/Tag (ha)0.2820.384+0.102 haJahresbedarf Weidefutter (dt TS)996.4714.7-281.7 dtWeideanteil am Jahresbedarf (%)57%41%-16 Pp.Jahreskosten gemischt (CHF)50’99857’196+6’198Eingesparte Futterkosten (CHF)21’92115’723-6’198"
+  ]
+}

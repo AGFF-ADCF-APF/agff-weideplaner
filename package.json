@@ -1,0 +1,13 @@
+{
+  "name": "agff-weideplaner-tests",
+  "private": true,
+  "description": "Nur für die Referenztests (Playwright). Die Rechner selbst brauchen weder Node noch Pakete.",
+  "license": "EUPL-1.2",
+  "scripts": {
+    "test": "playwright test",
+    "referenz-neu": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.0"
+  }
+}

@@ -11,6 +11,7 @@ Für Menschen steht der Ablauf in `CONTRIBUTING.md`.
 - `AGFF_Weideplaner_v3.html` ist die aktuelle Fassung und die Startseite. `v1` ist die Referenz nah am Excel-Original, `v2` der Vorgänger.
 - `index.html` ist die Übersicht, dazu `Futterkosten_Schaetzer.html` und `Weideinfrastruktur_Rechner.html`.
 - Ausgeliefert werden nur HTML-Dateien, Bilder (`.png`, `.svg`, `.ico`), `.htaccess` und `agff-apps.js` im Wurzelordner.
+- `tests/` enthält Referenztests (Playwright). `package.json` gilt nur für diese Tests; die Rechner brauchen keine Pakete.
 
 ## Fachliche Regeln
 
@@ -18,6 +19,17 @@ Für Menschen steht der Ablauf in `CONTRIBUTING.md`.
   welche und warum, mit Quelle.
 - **Keine Zahlen, Richtwerte oder Regeln erfinden.** Unbelegtes als Annahme kennzeichnen und die Quelle nennen.
 - Ändert sich eine Rechnung nicht absichtlich, müssen die Ergebnisse mit den Standardeingaben vorher und nachher gleich sein.
+
+## Tests
+
+- Bei jedem Pull Request laufen auf GitHub die **Referenztests** (`tests/`, Prüfung «Referenztests»). Sie rechnen die Formeln des
+  Excel-Originals nach und vergleichen alle Ergebnisse mit gespeicherten Referenzwerten (`tests/referenz/*.json`). Ein Pull Request
+  mit roten Tests wird nicht übernommen. Lokal muss niemand sie laufen lassen.
+- Ist die Prüfung rot: die Meldung auf GitHub lesen (sie nennt Rechner, Phase, Spalte und Eingaben) und den Fehler beheben, nicht den Test.
+- **Neue oder geänderte Rechenfunktion:** einen Testfall in `tests/*.spec.js` ergänzen, der die Formel nachrechnet, und im Pull Request
+  sagen, welche Werte er prüft und woher sie stammen.
+- `tests/referenz/`, `tests/hilfen.js`, `playwright.config.js`, `package.json`, `package-lock.json` und `.github/` nicht ändern. Ändert
+  sich eine Rechnung absichtlich, erneuert die AGFF die Referenzwerte; im Pull Request darauf hinweisen.
 
 ## Technische Regeln
 
@@ -31,7 +43,8 @@ Für Menschen steht der Ablauf in `CONTRIBUTING.md`.
   - `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` und `CONTRIBUTING.md` nur nach Absprache.
 - **Keine neuen externen Abhängigkeiten.** Keine Bibliotheken, Skripte oder Schriften von fremden Adressen dazunehmen. Erlaubt sind die
   schon vorhandenen: Open-Meteo (Höhe, Niederschlag, Ortssuche), Google Fonts, Links auf graswachstum.ch und agff.ch.
-- Neue Dateien nur im Wurzelordner und nur als `.html`, `.png`, `.svg` oder `.ico`; anderes nur nach Absprache.
+- Neue Dateien nur im Wurzelordner und nur als `.html`, `.png`, `.svg` oder `.ico`, dazu Testfälle als `tests/*.spec.js`; anderes nur
+  nach Absprache.
 - Kein `eval`, kein `innerHTML` mit Eingaben der Benutzer ohne Maskierung, keine Tracker, keine Cookies.
 
 ## Arbeitsweise (möglichst wenige Rückfragen)
@@ -63,6 +76,7 @@ Diese Prüfung macht die Person im Browser. Das KI-Werkzeug sagt ihr, was sie an
 - Auf schmaler Breite (360 px, Handy) und breit ansehen; nichts überlappt, alles bleibt bedienbar.
 - Bei Rechnungen: Ergebnisse mit den Standardeingaben vorher und nachher vergleichen (siehe oben).
 - Version und Datum im Fuss erhöht.
+- Nach dem Pull Request: die Prüfung «Referenztests» auf GitHub ist grün.
 
 ## Pull Request
 

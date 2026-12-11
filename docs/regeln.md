@@ -37,3 +37,8 @@ Das Repo ist **öffentlich** (`.push-erlaubt`: oeffentlich *): keine Zugangsdate
   (geschützte und erlaubte Dateien, Version erhöht, keine neuen fremden Adressen, localStorage-Schlüssel, heikle Muster). Vorschau:
   `git worktree add /tmp/pr-<nr> refs/pr/<nr>` und die Datei im Browser öffnen (Code nur lesen und im Browser ansehen, nie auf dem
   Heimserver ausführen). Martin entscheidet über Merge; danach Deploy wie oben nur nach seinem Ja. Ref und Worktree danach entfernen.
+- **Tests** (seit 11.12.2026, Auftrag Martin): Referenztests in `tests/` (Playwright, Formeln nachgerechnet und Referenzwerte), lokal
+  `werkzeuge/test.sh`, auf GitHub `.github/workflows/tests.yml` als Pflichtprüfung «Referenztests» im Ruleset von `main`. Grund: KI-Werkzeuge
+  schreiben und starten Tests nur, wenn eine Regel es verlangt; die Prüfung auf GitHub gilt unabhängig vom Werkzeug. Referenzwerte erneuert
+  nur die AGFF. Werte aus dem Excel-Original als eigene Fälle stehen noch aus. `werkzeuge/test.sh` nie auf einem fremden Pull Request
+  laufen lassen: die Tests führen dessen Code aus; fremde Pull Requests prüft nur GitHub (ohne Geheimnisse, nur Leserechte).

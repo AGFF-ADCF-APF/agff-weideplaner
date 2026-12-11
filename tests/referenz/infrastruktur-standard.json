@@ -1,0 +1,41 @@
+{
+  "[id^=\"result-\"]": [
+    "2.60 Rp./kg Milch",
+    "1.65 Rp./kg Milch",
+    "0.19 Rp./kg Milch",
+    "0.77 Rp./kg Milch",
+    "0.12 Rp./kg Milch",
+    "0.76 Rp./kg Milch",
+    "0.62 Rp./kg Milch",
+    "1.90 Rp./kg Milch",
+    "0.18 Rp./kg Milch",
+    "0.89 Rp./kg Milch",
+    "– Rp./kg Milch"
+  ],
+  "[id^=\"breakdown-\"]": [
+    "Abschreibung4’000 CHFZinskosten1’250 CHFUnterhalt1’000 CHFTotal pro Jahr6’250 CHF",
+    "Abschreibung2’667 CHFZinskosten500 CHFUnterhalt800 CHFTotal pro Jahr3’967 CHF",
+    "Abschreibung333 CHFZinskosten63 CHFUnterhalt50 CHFTotal pro Jahr446 CHF",
+    "Abschreibung1’133 CHFZinskosten213 CHFUnterhalt510 CHFTotal pro Jahr1’856 CHF",
+    "Abschreibung188 CHFZinskosten19 CHFUnterhalt75 CHFTotal pro Jahr281 CHF",
+    "Abschreibung1’250 CHFZinskosten313 CHFUnterhalt250 CHFTotal pro Jahr1’813 CHF",
+    "Abschreibung900 CHFZinskosten225 CHFUnterhalt360 CHFTotal pro Jahr1’485 CHF",
+    "Abschreibung2’000 CHFZinskosten150 CHFUnterhalt2’400 CHFTotal pro Jahr4’550 CHF",
+    "Abschreibung250 CHFZinskosten25 CHFUnterhalt160 CHFTotal pro Jahr435 CHF",
+    "Abschreibung1’500 CHFZinskosten188 CHFUnterhalt450 CHFTotal pro Jahr2’138 CHF",
+    "Investition eintragen für eine Schätzung"
+  ],
+  "[id^=\"measure-inv-\"]": [
+    "100’000 CHF Investition",
+    "40’000 CHF Investition",
+    "5’000 CHF Investition",
+    "17’000 CHF Investition",
+    "1’500 CHF Investition",
+    "25’000 CHF Investition",
+    "18’000 CHF Investition",
+    "12’000 CHF Investition",
+    "2’000 CHF Investition",
+    "15’000 CHF Investition",
+    "0 CHF Investition"
+  ]
+}

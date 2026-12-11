@@ -13,13 +13,15 @@ Gemini», Konzept `heimserver-werkzeuge/apps/KONZEPT-MITWIRKEN-GEMINI.md`; Pull 
 **Befehle**
 - `docker compose up -d` → http://localhost:8089/ (Repo eingehängt, ohne Neustart aktuell)
 - `werkzeuge/deploy.sh --trocken` jederzeit; `werkzeuge/deploy.sh` = LIVE, nur nach Martins Ja (sichert vorher)
-- Tests: keine
+- `werkzeuge/test.sh` Referenztests (Playwright im Docker-Image, wie auf GitHub); grün vor jedem Commit an einer HTML-Datei.
+  `werkzeuge/test.sh --referenz-neu` nur nach absichtlicher Änderung einer Rechnung, Unterschied in `tests/referenz/` ansehen
 
 **Abhängigkeiten:** kein Backend; Open-Meteo (Höhe, Niederschlag, Ortssuche) aus dem Browser; `agff-apps.js` erzeugt aus
 `heimserver-werkzeuge/apps/leiste`.
 
 **Fallstricke**
 - Es gibt keine Dev-Umgebung: jeder Deploy ist live
+- Pflichtprüfung «Referenztests» (`.github/workflows/tests.yml`) bei jedem Pull Request; `package.json` und `node_modules/` nur für die Tests, nie ausgeliefert
 - Formellogik des Excel-Originals nicht ändern; keine Zahlen erfinden; Version (`v x.y.z<!--commit-->`, eine Stelle im Fuss je Datei) bei Änderungen erhöhen; den Commit setzt nur `deploy.sh` in die hochgeladene Kopie ein, nie ins Repo
 - Adresse `/weideplaner/` stabil lassen (QR-Code); neue Dateitypen in die Positivliste von `deploy.sh`
 - localStorage `weideplanerV3_*`, `weideplanerV2_inputs` nie umbenennen

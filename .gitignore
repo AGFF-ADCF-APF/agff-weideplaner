@@ -1,3 +1,6 @@
 .DS_Store
 *.swp
 werkzeuge/deploy-ziel.lokal
+node_modules/
+test-results/
+playwright-report/

@@ -27,6 +27,9 @@ Die Regeln für KI-Werkzeuge stehen in `AGENTS.md`; Jules und Gemini CLI lesen s
 zu Beginn sagen, dass sie `AGENTS.md` befolgen sollen. Für Menschen gilt dasselbe, vor allem:
 Formellogik des Excel-Originals nicht ändern, keine Zahlen erfinden, Version und Datum im Fuss erhöhen, keine neuen fremden Skripte.
 
+Bei jedem Pull Request prüft GitHub die Rechnungen automatisch (Prüfung «Referenztests»). Ist sie rot, steht in der Meldung, welcher
+Rechner und welcher Wert abweicht. Wer eine Rechenfunktion neu schreibt oder ändert, ergänzt einen Testfall in `tests/` (`AGENTS.md`, «Tests»).
+
 ## Was danach passiert
 
 Die AGFF sieht den Pull Request an, prüft ihn (auch auf versehentlich eingefügte Daten oder Schlüssel) und antwortet dort: übernommen,

@@ -1,0 +1,42 @@
+# Referenztests bei jedem Pull Request und jedem Push auf main. Im Ruleset von main als Pflicht eingetragen
+# («Require status checks to pass», Prüfung «Referenztests»): ein Pull Request mit roten Tests lässt sich nicht mergen.
+# Gleiches Image wie werkzeuge/test.sh auf dem Heimserver.
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  referenztests:
+    name: Referenztests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright:v1.55.0-noble@sha256:b27e719ecbfef153e13fd24e8341736733bf2658b229677eb21ff57ff5d7fb29
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pakete für die Tests
+        run: npm ci --no-audit --no-fund
+      - name: Tests
+        run: npx playwright test
+        env:
+          HOME: /root
+      - name: Ergebnisse bei Fehlern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-ergebnisse
+          path: test-results/
+          retention-days: 14

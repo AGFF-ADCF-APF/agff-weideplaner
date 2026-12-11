@@ -1,0 +1,14 @@
+{
+  "#stallResult": [
+    "42.0Rp./kg TS"
+  ],
+  "#stallBreakdown": [
+    "Boden (Pacht/Ertrag) 11.1 Rp. Erntemechanisierung (1.10× Parzellenfaktor) 20.5 Rp. Düngung 3.3 Rp. Wiesenpflege 0.7 Rp. Lager-/Konservierungsverlust +6.3 Rp."
+  ],
+  "#weideResult": [
+    "20.0Rp./kg TS"
+  ],
+  "#weideBreakdown": [
+    "Boden (Pacht/Ertrag) 14.3 Rp. Düngung 2.1 Rp. Weidepflege 3.6 Rp."
+  ]
+}
